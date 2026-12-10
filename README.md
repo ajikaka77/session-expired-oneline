@@ -15,7 +15,9 @@ The funniest, most painful one-line rewrite of the classic
 writes exactly that one line — at most 199 characters, UTF-8, followed by
 a single newline — to `/output/entry.txt`, creating `/output` if needed.
 If the `MAKEFUN_OUTPUT_DIR` environment variable is set, it is used as the
-output directory instead.
+output directory instead. The write is atomic-ish: the line is first written
+to a temporary file (`.entry.txt.tmp`) in the same directory, then moved
+into place with `os.replace`, so `entry.txt` is never seen half-written.
 
 ## How to run
 
